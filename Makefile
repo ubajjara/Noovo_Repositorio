@@ -1,50 +1,38 @@
-# ==========================================
-# Diretórios
-# ==========================================
-RTL_DIR = rtl
-TB_DIR  = tb
+#Diretorios
 
-# ==========================================
-# Arquivos
-# ==========================================
-RTL_FILES = $(RTL_DIR)/porta_and.sv
-TB_FILES  = $(TB_DIR)/tb_porta_and.sv
+RTL_dir = rtl
+TB_dir = tb
 
-# Top do testbench
-TOP = tb_porta_and
+#Arquivos
 
-# ==========================================
-# 1. Verificação de sintaxe
-# ==========================================
+RTL_ar = $(RTL_dir)/porta_and.sv
+TB_ar = $(TB_dir)/tb_porta_and.sv
+
+#Arquivo top do testbranch
+
+TOP = tb_porta_and.sv
+
+#verifica sintax
 syntax:
-	vlogan -full64 -sverilog -kdb +lint=all $(RTL_FILES) $(TB_FILES)
+	voglan -full64 -kdb -sverilog +lint=all $(RTL_ar) $(TB_ar)
 
-# ==========================================
-# 2. Compilação / Elaboração
-# ==========================================
+#Compilação
 compile: syntax
 	vcs -full64 -debug_access+all -kdb $(TOP)
 
-# ==========================================
-# 3. Rodar simulação
-# ==========================================
+#simulação
 run: compile
 	./simv
 
-# ==========================================
-# Abrir waveform no Verdi
-# ==========================================
-wave:
-	verdi -ssf waves.fsdb &
+#Wave form
+wave: run
+	verdi -ssf waves.fsdb
 
-# ==========================================
-# Limpeza
-# ==========================================
 clean:
 	rm -rf \
-	    csrc \
-	    simv* \
-	    *.daidir \
+		csrc \
+		simv* \
+		*.daidir \
 		novas* \
 		AN.DB \
 	    ucli.key \
